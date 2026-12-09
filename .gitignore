@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+database.db
+
+# Environment variables
+.env
+
+# Node / React
+node_modules/
+dist/
