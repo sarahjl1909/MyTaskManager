@@ -14,7 +14,7 @@ class UserPublic(SQLModel):
     id: int
     email: str
 
-class Task(SQLModel, table=True)
+class Task(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     title: str
     completed: bool = False
@@ -23,5 +23,5 @@ class Task(SQLModel, table=True)
 class TaskCreate(SQLModel):
     title: str
 
-class TaskUpdate(SQlModel):
+class TaskUpdate(SQLModel):
     completed: bool

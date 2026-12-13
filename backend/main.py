@@ -1,4 +1,4 @@
-from contextlib import asynccontextmanager 
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordRequestForm
@@ -22,7 +22,7 @@ app = FastAPI(title="Task Manager API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"]
+    allow_origins=["http://localhost:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -42,7 +42,7 @@ def register(user_data: UserCreate, session: Session = Depends(get_session)):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Email already registered",
         )
-    
+
     new_user = User(
         email=user_data.email,
         hashed_password=get_password_hash(user_data.password),
@@ -57,7 +57,6 @@ def login(
     form_data: OAuth2PasswordRequestForm = Depends(),
     session: Session = Depends(get_session),
 ):
-
     user = session.exec(
         select(User).where(User.email == form_data.username)
     ).first()
@@ -70,6 +69,7 @@ def login(
 
     access_token = create_access_token(data={"sub": user.email})
     return {"access_token": access_token, "token_type": "bearer"}
+
 
 @app.get("/tasks", response_model=list[Task])
 def list_tasks(
@@ -102,7 +102,7 @@ def update_task(
     task = session.get(Task, task_id)
     if not task or task.user_id != current_user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found")
-    
+
     task.completed = task_data.completed
     session.add(task)
     session.commit()
@@ -117,7 +117,7 @@ def delete_task(
 ):
     task = session.get(Task, task_id)
     if not task or task.user_id != current_user.id:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail= "Task not found")
-    
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found")
+
     session.delete(task)
     session.commit()
